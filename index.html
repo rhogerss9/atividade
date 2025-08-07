@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+  <title>Atividade de Revisão pós Férias</title>
+</head>
+<body>
+  <form id="form-soma">
+    <input type="number" id="numero-1" placeholder="Número 1" required>
+    <input type="number" id="numero-2" placeholder="Número 2" required>
+    <button type="submit">Calcular</button>
+  </form>
+  <p id="resultado"></p>
+
+  <script>
+    function somar(event) {
+      event.preventDefault(); // corrige preventDefault com P maiúsculo
+
+      const numero1 = document.querySelector("#numero-1").valueAsNumber;
+      const numero2 = document.querySelector("#numero-2").valueAsNumber;
+
+      if (isNaN(numero1) || isNaN(numero2)) {
+        document.querySelector("#resultado").innerHTML = "Por favor, insira dois números.";
+        return;
+      }
+
+      const soma = numero1 + numero2;
+      document.querySelector("#resultado").innerHTML = `Soma: ${soma}`;
+    }
+
+    document.querySelector("#form-soma")
+      .addEventListener("submit", somar);
+  </script>
+</body>
+</html>
+
+
